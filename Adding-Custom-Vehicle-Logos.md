@@ -44,3 +44,28 @@ Once you have downloaded them, you can add them to your application by going to 
 You can add more than one image at once, so feel free to add all of them at once.
 
 Once you have all of the default assets uploaded, you can add your custom manufacturer/make images.
+
+## Adding the custom image
+
+Now, we can finally add a custom vehicle logo. First, you can check [this Google Drive folder](https://drive.google.com/drive/folders/14MK92ontUMVxxmaKbqRm3n9ZFoDxPzKm) to see if the logo of your vehicle manufacturer has already been made. If not, feel free to make your own with your favorite photo editing program.
+
+Once you have your custom manufacturer image, add it as a Rich Presence asset like the previous step but be aware: **The asset name needs to start with man_** (for example: *man_toyota*).
+
+After uploading the asset, you need to tell RagePresence to use it. You can do this by going to the configuration section called **makes** and adding a new key/value pair to the JSON object. By default, it will look something like this:
+
+```js
+    "makes": {
+    },
+```
+
+Let's say that we want to add an image for a Toyota vehicle and the image is called **man_toyota**. You would need to add a key/value pair where the key is the vehicle make as reported by the game and the value is the name of the image without man_ at the beginning.
+
+```js
+    "makes": {
+        "TOYOTA": "toyota"
+    },
+```
+
+If you are unsure about the make reported by the game, feel free to check the value of **vehicleMakeName** in your **vehicles.meta** file.
+
+Now, everything should be working! Feel free to boot the game and test the new image to see if it works.
